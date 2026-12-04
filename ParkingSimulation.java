@@ -14,6 +14,7 @@ import java.util.concurrent.TimeUnit;
  *
  * Uso: java ParkingSimulation
  */
+
 public class ParkingSimulation {
 
     static final int SPACES = 5;
@@ -29,22 +30,58 @@ public class ParkingSimulation {
         ParkingLot lot = new ParkingLot(SPACES);
         Random random = new Random(42);       // con la misma semilla, siempre los mismos tiempos
 
-        // TODO fase 1: con try-with-resources, un grupo de THREADS hilos. Para cada coche, de 1 a
+        // fase 1: con try-with-resources, un grupo de THREADS hilos. Para cada coche, de 1 a
         //      CARS, calculad:
         //        - su nombre: String.format("Coche-%02d", i)
         //        - su puerta: GATES[i % GATES.length]
         //        - cuánto tiempo aparca: MIN_STAY_MS + random.nextInt(MAX_STAY_MS - MIN_STAY_MS + 1)
         //      Entregad al grupo la tarea visit(...) de ese coche y esperad ARRIVAL_MS hasta que
         //      llegue el siguiente.
-        // TODO fase 4: con otro try-with-resources que envuelva al anterior, un
+
+        // fase 4: con otro try-with-resources que envuelva al anterior, un
         //      ScheduledExecutorService que llame a report(lot) cada segundo.
-        // TODO fase 3: cuando se hayan ido todos los coches, printSummary(lot).
+
+        try (ScheduledExecutorService informe = Executors.newSingleThreadScheduledExecutor()) {
+                informe.scheduleAtFixedRate(() -> report(lot), 1, 1, TimeUnit.SECONDS);
+
+            try (ExecutorService ejecutor = Executors.newFixedThreadPool(THREADS)) {
+            
+                for (int i = 1; i <= CARS; i++){
+                
+                    String car = String.format("Coche-%02d", i);
+                    String gate = GATES[i % GATES.length];
+                    long tiempo = (MIN_STAY_MS + random.nextInt((MAX_STAY_MS - MIN_STAY_MS + 1)));
+                
+                    ejecutor.submit(() -> visit(lot, car, gate, tiempo));
+                    Thread.sleep(ARRIVAL_MS);
+                
+                }
+            
+            }
+            
+        }
+
+        // fase 3: cuando se hayan ido todos los coches, printSummary(lot).
+        printSummary(lot);
     }
 
     /** Lo que hace cada coche: entra, aparca stayMs milisegundos y sale. */
     static void visit(ParkingLot lot, String car, String gate, long stayMs) {
-        // TODO fase 1: entrar (lot.enter), aparcar (dormir stayMs) y salir (lot.leave)
-        // TODO fase 2: que el coche salga aunque haya una excepción mientras está aparcado
+
+        // fase 1: entrar (lot.enter), aparcar (dormir stayMs) y salir (lot.leave)
+        try {
+            lot.enter(car, gate);
+
+            try {
+                Thread.sleep(stayMs);
+
+            // fase 2: que el coche salga aunque haya una excepción mientras está aparcado
+            } finally {
+                lot.leave(car);    
+            }
+        } catch (InterruptedException e) {
+            return ;            
+        }
     }
 
     /** Informe periódico: cuántos coches hay dentro, cuántos esperan y cuántos se han ido. */
