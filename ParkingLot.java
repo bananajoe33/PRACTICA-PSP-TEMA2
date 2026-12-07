@@ -12,6 +12,7 @@ public class ParkingLot {
     public ParkingLot(int capacity) {
         this.capacity = capacity;
         this.plazas = new Semaphore(capacity);
+        //hola
     }
 
     public void enter(String car, String gate) throws InterruptedException {
