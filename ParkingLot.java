@@ -4,6 +4,17 @@ import java.util.concurrent.Semaphore;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 
+/**
+ * 
+ * ParkingLot
+ * 
+ * La clase es segura para los hilos. 
+ * Las plazas están controladas por semáforo, así que nunca entran más coches que plazas.
+ * Los contadores son atómicos y las puertas van en un ConcurrentHashMap con merge.
+ * Todos los campos son final
+ * 
+ */
+
 public class ParkingLot {
 
     private final int capacity;
