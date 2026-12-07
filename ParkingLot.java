@@ -15,6 +15,11 @@ public class ParkingLot {
     private final int capacity;
     // TODO fase 2: el semáforo de las plazas, con un permiso por plaza
     // TODO fase 3: las estadísticas: coches dentro, coches esperando, coches que se han ido y
+    AtomicInteger inside = new AtomicInteger(0);
+    AtomicInteger waiting = new AtomicInteger(0);
+    AtomicInteger servedCars = new AtomicInteger(0);
+    AtomicLong totalWaitMs = new AtomicLong(0);
+    ConcurrentHashMap<String, Integer> carsByGate = new ConcurrentHashMap<>();
     //      suma de las esperas en milisegundos (variables atómicas); coches que han entrado por
     //      cada puerta (ConcurrentHashMap)
 
@@ -30,7 +35,11 @@ public class ParkingLot {
     public void enter(String car, String gate) throws InterruptedException {
         // TODO fase 1: escribir con ParkingSimulation.log() que el coche entra por esa puerta
         // TODO fase 2: antes de entrar, esperar a que haya una plaza libre
+
         // TODO fase 3: actualizar las estadísticas
+        inside.incrementAndGet();
+
+
     }
 
     /** El coche deja libre su plaza. */
@@ -38,6 +47,7 @@ public class ParkingLot {
         // TODO fase 1: escribir con ParkingSimulation.log() que el coche sale
         // TODO fase 2: después, dejar libre la plaza
         // TODO fase 3: actualizar las estadísticas
+        servedCars.incrementAndGet();
     }
 
     public int getCapacity() {
@@ -46,26 +56,29 @@ public class ParkingLot {
 
     public int getInside() {
         // TODO fase 3
-        return 0;  // provisional, para que compile
+
+
+        return inside.get();  // provisional, para que compile
     }
 
     public int getWaiting() {
         // TODO fase 3
-        return 0;  // provisional, para que compile
+        return waiting.get();  // provisional, para que compile
     }
 
     public int getServedCars() {
         // TODO fase 3
-        return 0;  // provisional, para que compile
+
+        return servedCars.get();  // provisional, para que compile
     }
 
     public long getTotalWaitMs() {
         // TODO fase 3
-        return 0;  // provisional, para que compile
+        return totalWaitMs.get();  // provisional, para que compile
     }
 
     public Map<String, Integer> getCarsByGate() {
         // TODO fase 3
-        return Map.of();  // provisional, para que compile
+        return carsByGate;  // provisional, para que compile
     }
 }
