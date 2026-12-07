@@ -123,7 +123,3 @@ Qué hace cada grupo de hilos:
 - **`pool-2-thread-1` a `5`**, los coches con plaza: están en la línea 50, el `sleep` de `visit`. Salen como `at breakpoint` porque el depurador los tiene parados; sin él estarían en `TIMED_WAITING (sleeping)`.
 - **`pool-2-thread-6` a `10`**, los coches sin plaza (`WAITING`): esperan en `Semaphore.acquire()`. Los cinco esperan al mismo objeto (`0x…4980`), porque el semáforo es uno solo y lo comparten todos.
 - El resto (`Reference Handler`, `Finalizer`, hilos del recolector de basura y de JDWP) son hilos internos de la JVM y del depurador.
-
-### Error encontrado
-
-[Completar con uno real. Por ejemplo, si os pasó: al juntar las partes, el resumen salía con `Por puerta: {}`, espera media 0 y `dentro 20` al terminar, porque los métodos que actualizan las estadísticas estaban vacíos. Lo vimos en las trazas y se resolvió completándolos con las variables atómicas y `merge`.]
