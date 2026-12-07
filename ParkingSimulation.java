@@ -93,6 +93,8 @@ public class ParkingSimulation {
     static void printSummary(ParkingLot lot) {
         // TODO fase 3: coches que han aparcado (de CARS), coches por puerta, espera media en ms y
         //      cuántos hay dentro y esperando al terminar (tiene que ser 0 y 0)
+        log("RESUMEN: " + lot.getServedCars() + " coches han aparcado, " + lot.getCarsByGate() + ", espera media: " + lot.getTotalWaitMs() / lot.getServedCars() + " ms, dentro: " + lot.getInside() + ", esperando: " + lot.getWaiting());
+
     }
 
     /** Escribe un mensaje con los milisegundos desde el inicio y el nombre del hilo. Ya está hecho. */
